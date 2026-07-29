@@ -24,44 +24,6 @@ Cuando el sitio crezca (una página por proyecto, por ejemplo), separa el CSS a
 `styles.css` y agrega `proyectos/siata.html`. No antes: un archivo se mantiene
 solo.
 
-## Publicar en GitHub Pages
-
-```bash
-# 1. El repositorio debe llamarse exactamente [usuario].github.io
-git init
-git add .
-git commit -m "Hub del portafolio"
-git branch -M main
-git remote add origin git@github.com:[usuario]/[usuario].github.io.git
-git push -u origin main
-```
-
-Luego, en el repo: **Settings → Pages → Source: Deploy from a branch → main / (root)**.
-En dos o tres minutos queda en `https://[usuario].github.io`.
-
-## Dominio propio
-
-1. Compra el dominio (Namecheap, Porkbun; ~USD 12/año para un `.dev` o `.com`).
-2. Crea el archivo `CNAME` en la raíz con una sola línea: `tudominio.com`
-3. En el panel DNS del registrador:
-
-   | Tipo | Nombre | Valor |
-   |---|---|---|
-   | A | @ | 185.199.108.153 |
-   | A | @ | 185.199.109.153 |
-   | A | @ | 185.199.110.153 |
-   | A | @ | 185.199.111.153 |
-   | CNAME | www | [usuario].github.io |
-
-4. De vuelta en Settings → Pages, escribe el dominio y activa **Enforce HTTPS**
-   (la casilla aparece cuando el certificado ya se emitió, puede tardar una hora).
-
-## Ver los cambios localmente
-
-```bash
-python3 -m http.server 8000
-# abrir http://localhost:8000
-```
 
 ## Notas de diseño
 
