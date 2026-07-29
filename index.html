@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan [Apellido] · Analista de datos</title>
+<meta name="description" content="Analista de datos en series de tiempo: radar meteorológico, sistemas de alerta temprana y mercados. Medellín, Colombia.">
+
+<!-- Open Graph: esto es lo que se ve cuando compartes el link en LinkedIn / WhatsApp -->
+<meta property="og:title" content="Juan Diego Barrera · Científico de datos">
+<meta property="og:description" content="Detectar señales y ejecutar antes para lograr una oportunidad">
+<meta property="og:image" content="https://[TU-DOMINIO]/assets/og.png">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:      #DCE2DA;   /* papel de registrador de banda */
+    --paper-hi:   #E9EDE6;
+    --ink:        #16201A;
+    --graphite:   #5A6660;
+    --hairline:   rgba(22,32,26,.16);
+    --pen:        #B32217;   /* tinta del plumín: solo para el umbral */
+
+    --display: "Archivo", system-ui, sans-serif;
+    --body:    "Source Serif 4", Georgia, serif;
+    --mono:    "IBM Plex Mono", ui-monospace, monospace;
+
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    --max: 1180px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box }
+  html{ -webkit-text-size-adjust:100% }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:clamp(1rem,.96rem + .2vw,1.08rem);
+    line-height:1.6;
+    /* retícula de papel milimetrado, muy tenue */
+    background-image:
+      linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+    background-size:64px 64px;
+    background-position:-1px -1px;
+  }
+  .wrap{ max-width:var(--max); margin-inline:auto; padding-inline:var(--gutter) }
+
+  a{ color:inherit }
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--pen); outline-offset:3px; border-radius:2px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:.72rem; font-weight:500;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--graphite);
+    margin:0;
+  }
+
+  /* ---------- barra superior ---------- */
+  .topbar{
+    border-bottom:1px solid var(--hairline);
+    background:rgba(220,226,218,.85);
+    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:10;
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; padding-block:.85rem;
+    font-family:var(--mono); font-size:.72rem;
+    letter-spacing:.14em; text-transform:uppercase;
+  }
+  .topbar strong{ font-weight:500 }
+  .topbar span{ color:var(--graphite) }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-block:clamp(3.5rem,9vw,6.5rem) 0 }
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(2.4rem,1.2rem + 6vw,5.25rem);
+    line-height:.98; letter-spacing:-.035em;
+    margin:1.4rem 0 0; max-width:16ch;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--pen);
+  }
+  .lede{
+    max-width:56ch; margin:1.75rem 0 0;
+    font-size:clamp(1.05rem,1rem + .35vw,1.25rem);
+  }
+
+  .actions{ display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.25rem }
+  .btn{
+    font-family:var(--mono); font-size:.78rem; letter-spacing:.1em;
+    text-transform:uppercase; text-decoration:none;
+    padding:.7rem 1.1rem; border:1px solid var(--ink);
+    transition:background .18s ease, color .18s ease, transform .18s ease;
+  }
+  .btn:hover{ background:var(--ink); color:var(--paper); transform:translateY(-1px) }
+  .btn--ghost{ border-color:var(--hairline); color:var(--graphite) }
+  .btn--ghost:hover{ background:transparent; color:var(--ink); border-color:var(--ink) }
+
+  /* ---------- firma: traza del plumín ---------- */
+  .trace{ margin-top:clamp(2.5rem,6vw,4rem); position:relative }
+  .trace svg{ display:block; width:100%; height:clamp(120px,20vw,210px) }
+  .trace figcaption{
+    font-family:var(--mono); font-size:.68rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--graphite);
+    display:flex; justify-content:space-between; gap:1rem;
+    border-top:1px solid var(--hairline); padding-top:.6rem; margin-top:.4rem;
+  }
+  .t-base{ fill:none; stroke:var(--graphite); stroke-width:1.5; vector-effect:non-scaling-stroke; stroke-linejoin:round }
+  .t-peak{ fill:none; stroke:var(--pen);      stroke-width:2.5; vector-effect:non-scaling-stroke; stroke-linejoin:round }
+  .t-thr {
+    fill:none; stroke:var(--pen); stroke-width:1; vector-effect:non-scaling-stroke;
+    stroke-dasharray:6 5; opacity:0;
+  }
+  .t-label{ font-family:var(--mono); font-size:11px; fill:var(--pen); letter-spacing:.1em }
+
+  @keyframes draw{ to{ stroke-dashoffset:0 } }
+  @keyframes fade{ to{ opacity:.75 } }
+  @keyframes rise{ to{ opacity:1; transform:none } }
+
+  .t-base{ stroke-dasharray:1800; stroke-dashoffset:1800; animation:draw 2.6s cubic-bezier(.3,.7,.4,1) .2s forwards }
+  .t-peak{ stroke-dasharray:420;  stroke-dashoffset:420;  animation:draw .9s linear 1.45s forwards }
+  .t-thr, .t-label{ animation:fade .6s ease 1.3s forwards }
+
+  .reveal{ opacity:0; transform:translateY(12px); animation:rise .7s ease forwards }
+  .d1{ animation-delay:.05s } .d2{ animation-delay:.16s } .d3{ animation-delay:.27s }
+
+  /* ---------- proyectos ---------- */
+  section{ padding-block:clamp(4rem,9vw,7rem) }
+  .sec-head{
+    display:flex; align-items:baseline; gap:1.25rem;
+    border-bottom:1px solid var(--ink); padding-bottom:.75rem; margin-bottom:2.5rem;
+  }
+  .sec-head h2{
+    font-family:var(--display); font-weight:500; font-size:1.15rem;
+    letter-spacing:-.01em; margin:0;
+  }
+  .sec-head .count{ font-family:var(--mono); font-size:.72rem; color:var(--graphite); margin-left:auto }
+
+  .grid{ display:grid; gap:1.25rem; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)) }
+
+  .card{
+    background:var(--paper-hi);
+    border:1px solid var(--hairline);
+    padding:clamp(1.5rem,3vw,2.25rem);
+    display:flex; flex-direction:column; gap:1rem;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{ border-color:var(--ink); transform:translateY(-3px) }
+  .card h3{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem);
+    line-height:1.12; letter-spacing:-.02em; margin:0; max-width:20ch;
+  }
+  .card p{ margin:0; color:#2A3630 }
+  .stack{
+    font-family:var(--mono); font-size:.72rem; color:var(--graphite);
+    line-height:1.7; border-top:1px solid var(--hairline); padding-top:.9rem;
+    margin-top:auto;
+  }
+  .card-links{ display:flex; flex-wrap:wrap; gap:1.25rem }
+  .card-links a{
+    font-family:var(--mono); font-size:.76rem; letter-spacing:.06em;
+    text-decoration:none; border-bottom:1px solid var(--pen); padding-bottom:2px;
+  }
+  .card-links a:hover{ color:var(--pen) }
+
+  .card--wip{ background:transparent; border-style:dashed }
+  .card--wip h3{ color:var(--graphite) }
+  .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--pen);
+    display:inline-block; margin-right:.5rem; vertical-align:middle;
+  }
+
+  /* ---------- sobre mí ---------- */
+  .about{ display:grid; gap:2.5rem; grid-template-columns:1fr }
+  @media(min-width:820px){ .about{ grid-template-columns:1.4fr 1fr; gap:4rem } }
+  .about p{ max-width:52ch; margin:0 0 1rem }
+  .about dl{ margin:0; font-family:var(--mono); font-size:.78rem; line-height:1.9 }
+  .about dt{ color:var(--graphite); letter-spacing:.12em; text-transform:uppercase; font-size:.68rem; margin-top:1.1rem }
+  .about dt:first-child{ margin-top:0 }
+  .about dd{ margin:0 }
+
+  /* ---------- pie ---------- */
+  footer{ border-top:1px solid var(--ink); padding-block:2.5rem 3.5rem }
+  .foot-links{ display:flex; flex-wrap:wrap; gap:1.5rem; margin:0 0 1.5rem; padding:0; list-style:none }
+  .foot-links a{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(1.1rem,1rem + 1vw,1.6rem);
+    letter-spacing:-.02em; text-decoration:none;
+  }
+  .foot-links a:hover{ color:var(--pen) }
+  .foot-meta{ font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--graphite) }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important }
+    .t-base,.t-peak{ stroke-dashoffset:0 }
+    .t-thr,.t-label{ opacity:.75 }
+    .reveal{ opacity:1; transform:none }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <strong>Juan Diego Barrera</strong>
+    <span>Medellín, CO · Datos, ML, Atmospheric sciences, Finance</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow reveal d1">Científico de datos · 5 años</p>
+    <h1 class="reveal d2">Detectar la señal sin <em>ruido</em>.</h1>
+    <p class="lede reveal d3">
+      Llevo años haciéndole la misma pregunta a datos distintos: ¿esto es ruido, o es un evento?
+    </p>
+
+    <div class="actions reveal d3">
+      <a class="btn" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn--ghost" href="cv/cv-juan-2026.pdf">Descargar CV</a>
+      <a class="btn btn--ghost" href="https://github.com/juanbarmo10">GitHub</a>
+    </div>
+
+    <!-- FIRMA VISUAL: traza de plumín cruzando un umbral de alerta -->
+    <figure class="trace">
+      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" role="img"
+           aria-label="Serie de tiempo que supera un umbral de alerta">
+        <line class="t-thr" x1="0" y1="70" x2="1000" y2="70"></line>
+        <polyline class="t-base" points="0,152 25,146 50,155 75,144 100,152 125,138 150,148 175,134 200,144
+          225,128 250,138 275,122 300,132 325,112 350,124 375,102 400,116 425,92 450,108 475,80 500,88
+          525,66 550,64 575,52 600,60 625,44 650,58 675,50 700,68 725,62 750,86 775,78 800,102 825,94
+          850,118 875,110 900,130 925,124 950,142 975,136 1000,148"></polyline>
+        <polyline class="t-peak" points="520,70 525,66 550,64 575,52 600,60 625,44 650,58 675,50 700,68 725,62 735,70"></polyline>
+        <text class="t-label" x="4" y="62">UMBRAL</text>
+      </svg>
+      <figcaption>
+        <span>Serie observada</span>
+        <span>Excedencia → alerta</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Proyectos</p>
+        <h2>Trabajo seleccionado</h2>
+        <span class="count">02 publicados</span>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <p class="eyebrow">Atmósfera · SIATA · 2025—2026</p>
+          <h3>Detección temprana de precipitación extrema</h3>
+          <p>
+            Clasificación de eventos extremos en el Valle de Aburrá combinando radar, satélite y
+            la red de estaciones en tierra. El reto real no fue entrenar el modelo: fue evaluarlo
+            bien con clases fuertemente desbalanceadas y autocorrelación temporal, donde un split
+            aleatorio infla las métricas sin que nadie lo note.
+          </p>
+          <div class="card-links">
+            <a href="[URL-ANALISIS]">Análisis completo →</a>
+            <a href="[URL-REPO]">Repositorio</a>
+          </div>
+          <p class="stack">Python · scikit-learn · xarray · validación por bloques temporales</p>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Mercados · Personal · 2026</p>
+          <h3>Analítica de portafolio cripto y macro</h3>
+          <p>
+            Tablero que cruza posiciones propias con indicadores macro y métricas on-chain,
+            más un repositorio de notas de estudio sobre fundamentos de blockchain y derivados.
+            Construido para decidir con criterio propio en vez de seguir señales de terceros.
+          </p>
+          <div class="card-links">
+            <a href="https://portafolio-crypto.streamlit.app/">Abrir tablero →</a>
+            <a href="[URL-NOTAS]">Notas de estudio</a>
+          </div>
+          <p class="stack">Python · Streamlit · SQL · APIs de exchanges · Obsidian</p>
+        </article>
+
+        <article class="card card--wip">
+          <p class="eyebrow"><span class="dot"></span>Mercados · En curso</p>
+          <h3>Portafolio accionario</h3>
+          <p>
+            Valoración y seguimiento de renta variable con datos fundamentales.
+            En construcción — publicación estimada para el cuarto trimestre.
+          </p>
+          <p class="stack">Python · Marimo · DuckDB</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Perfil</p>
+        <h2>Sobre mí</h2>
+      </div>
+
+      <div class="about">
+        <div>
+          <p>
+            Ingeniero ambiental de la Universidad de Medellín, trabajando en el sistema de alerta
+            temprana del Valle de Aburrá, donde investigo eventos extremos y fenómenos climáticos a
+            partir de radar, satélite y estaciones en tierra. He implementado modelos de nowcasting de
+            precipitación a partir de datos de radar, y modelos de machine learning sobre salidas de
+            modelos numéricos para anticipar eventos extremos.
+          </p>
+          <p>
+            Para mí el rigor técnico importa en todo el proceso: el análisis, la modelación y también la
+            visualización. Creo firmemente que unos datos bien estructurados cuentan una historia, y
+            que esa historia, bien comunicada, es lo que lleva a una decisión acertada.
+          </p>
+            Con esa misma lógica llevo un par de años metido en las finanzas y el mercado cripto:
+            dejo que los datos me digan qué hay detrás de cada movimiento, más allá del ruido
+          <p>
+            
+          </p>
+        </div>
+        <dl>
+          <dt>Lenguajes</dt>
+          <dd>Python, SQL, Bash</dd>
+          <dt>Análisis</dt>
+          <dd>pandas, xarray, statsmodels, scipy</dd>
+          <dt>Machine Learning</dt>
+          <dd>scikit-learn, tensorflow, Pytorch</dd>
+          <dt>Visualización</dt>
+          <dd>Matplotlib, Plotly, Streamlit, Power BI</dd>
+          <dt>Entorno</dt>
+          <dd>Linux, Git, Docker, PostgreSQL</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul class="foot-links">
+      <li><a href="mailto:juanbarmo10@gmail.com">Correo</a></li>
+      <li><a href="https://www.linkedin.com/in/juan-barrera10">LinkedIn</a></li>
+      <li><a href="https://github.com/juanbarmo10">GitHub</a></li>
+      <li><a href="cv/CV_Juan_Barrera_Analista_Datos.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="foot-meta">Medellín, Colombia · Actualizado en Agosto de 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
